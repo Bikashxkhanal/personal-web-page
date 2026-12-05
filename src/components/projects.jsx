@@ -1,7 +1,19 @@
 import { projects } from "../data/siteData";
-import { IconGithub, ProjectIcon } from "./icons";
+import { IconEye, IconGithub, ProjectIcon } from "./icons";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { getProjectStats } from "../data/projectStats";
+
+const ProjectDocViewer = lazy(() => import("./ProjectDocViewer"));
 
 const Projects = () => {
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [ratings, setRatings] = useState({});
+  useEffect(() => {
+    projects.forEach((project) => getProjectStats(project.id).then((stats) => setRatings((current) => ({ ...current, [project.id]: stats }))).catch(() => {}));
+    const update = (event) => setRatings((current) => ({ ...current, [event.detail.projectId]: event.detail.stats }));
+    window.addEventListener("project-stats-updated", update);
+    return () => window.removeEventListener("project-stats-updated", update);
+  }, []);
   return (
     <section id="projects" className="relative px-6 py-24 md:px-12 md:py-32">
       <div className="mx-auto mb-14 max-w-7xl">
@@ -29,6 +41,14 @@ const Projects = () => {
             <p className="mb-5 flex-1 text-sm leading-relaxed text-[var(--text)]">
               {project.description}
             </p>
+            <div className="project-rating" aria-live="polite">
+              {ratings[project.id]?.rating_count ? <><span aria-hidden="true">★</span> {Number(ratings[project.id].rating_average).toFixed(1)} <small>({ratings[project.id].rating_count})</small></> : <span className="muted">No ratings yet</span>}
+            </div>
+            {ratings[project.id]?.unique_viewers != null && <div className="project-views" aria-label={`${ratings[project.id].unique_viewers} unique viewers`}>
+              <IconEye className="h-3.5 w-3.5" />
+              <span>{ratings[project.id].unique_viewers}</span>
+              <span className="sr-only">unique viewers</span>
+            </div>}
 
             <div className="mb-5 flex flex-wrap gap-2">
               {project.tags.slice(0, 4).map((tag) => (
@@ -41,6 +61,10 @@ const Projects = () => {
               ))}
             </div>
             <div className="mt-auto flex gap-2">
+              <button type="button" onClick={() => setSelectedProject(project)} className="project-details inline-flex h-9 items-center gap-2 rounded border border-[var(--border)] px-3 font-mono text-[10px] uppercase tracking-wider text-[var(--heading)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]" aria-label={`View details for ${project.title}`}>
+                <IconEye className="h-4 w-4" /> View Details
+               
+              </button>
               {project.link && (
                 <a
                   href={project.link}
@@ -64,12 +88,14 @@ const Projects = () => {
                   if (project.github === "#") e.preventPreventDefault();
                 }}
               >
+                
                 <IconGithub className="h-4 w-4" />
               </a>)}
             </div>
           </article>
         ))}
       </div>
+      {selectedProject && <Suspense fallback={null}><ProjectDocViewer project={selectedProject} onClose={() => setSelectedProject(null)} /></Suspense>}
     </section>
   );
 };

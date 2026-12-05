@@ -139,24 +139,24 @@ export const education = [
   },
 ];
 
-/**
- * Projects grid data.
- * icon: network | server | terminal | shield | router | globe | database | message
- * github: use "#" for placeholders until the repo is ready
- */
+
 export const projects = [
   {
     title: "Personal Portfolio",
+    id: "personal-portfolio",
+    detailPdf: null,
     description:
       "React portfolio site with terminal-style hero, dark/light theme, and responsive design. Built with React, Tailwind CSS, and Vite. and deployed using GitHub Pages.",
     tags: ["React", "Tailwind CSS", "Vite", "GitHub Pages"],
     icon: "FullStack",
     github: "https://github.com/Bikashxkhanal/personal-web-page",
-    link: "https://bikashkhanal07.com.np", // EDIT
+    link: "https://bikashkhanal07.com.np",
   },
 
   {
     title: "KDS Business System",
+    id: "kds-business-system",
+    detailPdf: "./KDS.pdf",
     description:
       "Client-focused business management portal - centralized records, billing, and secure multi-user access.",
     tags: ["React", "MongoDB", "Node.js", "Tailwind"],
@@ -165,6 +165,8 @@ export const projects = [
   },
    {
     title: "Nepali Typing",
+    id: "nepali-typing",
+    detailPdf: null,
     description:
       "Nepali typing practice web app with real-time feedback and performance tracking. Built with NextJs, Tailwind CSS, and deployed on Vercel. It allow lesson wise learning and practice typing in Nepali language with diffrent nepali typing keyboard layout.",
     tags: ["Next.js", "Tailwind CSS", "Vite", "GitHub Pages"],
@@ -175,6 +177,8 @@ export const projects = [
 
   {
     title: "VLAN & Inter-VLAN Lab",
+    id: "vlan-inter-vlan-lab",
+    detailPdf: null,
     description:
       "Segmented LAN design with trunking and inter-VLAN routing - practice topology for access & distribution layers.",
     tags: ["VLAN", "Trunking", "Packet Tracer", "Routing"],
@@ -183,6 +187,8 @@ export const projects = [
   },
   {
     title: "OSPF Single-Area Lab",
+    id: "ospf-single-area-lab",
+    detailPdf: null,
     description:
       "Single-area OSPF topology with route summarization and neighbor troubleshooting across simulated routers.",
     tags: ["OSPF", "Routing", "Packet Tracer", "Wireshark"],
@@ -191,6 +197,8 @@ export const projects = [
   },
   {
     title: "NAT & ACL Lab",
+    id: "nat-acl-lab",
+    detailPdf: "/Network_Design_Report.pdf",
     description:
       "Perimeter control lab - static/dynamic NAT and extended ACLs to filter and translate traffic securely.",
     tags: ["NAT", "ACL", "Security", "Cisco"],
@@ -200,6 +208,8 @@ export const projects = [
   
   {
     title: "Inventory Management System",
+    id: "inventory-management-system",
+    detailPdf: null,
     description:
       "Multi-warehouse stock and procurement portal with role-based access structured data flows across business nodes.",
     tags: ["React", "MySQL", "PHP", "Redux"],
@@ -239,6 +249,6 @@ export const experiences = [
       "Monitored network performance and troubleshooted issues to ensure optimal connectivity and uptime.",
       "Responsible for resolving technical issues related to network connectivity, hardware, and software in the company.",
     ],
-    tools: ["Windows Server", "Linux", "Wireshark", "Zabbix"],
+    tools: ["Windows Server", "Linux", "Wireshark", "Zabbix", "ADDS", "Virtualization"],
   }
 ];
